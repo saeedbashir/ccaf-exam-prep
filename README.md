@@ -9,7 +9,7 @@ The exam is scenario-based. Every option sounds reasonable, so the skill is spot
 | | What | Why use it |
 |---|---|---|
 | 🧩 | **[Exam traps](https://saeedbashir.github.io/ccaf-exam-prep/)** | 200 wrong beliefs across all 30 task statements. Decide why each is wrong, then tap to check. Tracks your progress. |
-| 📝 | **[Mock exam](https://saeedbashir.github.io/ccaf-exam-prep/mock.html)** | 132 original scenario questions. 60 in 120 minutes, scenario on the left and question on the right, flag and review before you submit. Mock A, Mock B, Random 60 and a code review drill. |
+| 📝 | **[Mock exam](https://saeedbashir.github.io/ccaf-exam-prep/mock.html)** | 132 original scenario questions. 60 in 120 minutes, scenario on the left and question on the right, flag and review before you submit. Mocks A, B and C, Random 60 and a code review drill. |
 | 📚 | **[Study notes](study/README.md)** | Concept map, the six scenarios, why wrong answers tempt, anti-patterns, code review and CI, exam guide vs today's products, exam-day tactics. |
 
 Every technical claim was checked against Anthropic's documentation on 5 December 2026.
@@ -52,6 +52,10 @@ CI run must finish with no one watching         → -p, tools allowed up front, 
 ```
 
 More in the [concept map](study/00-concept-map.md) and [all 200 traps](study/02-traps.md).
+
+## Fixing or adding content
+
+The traps and questions live in [`data/`](data). Edit the JSON, then run `python3 tools/build.py` to update the pages and the generated notes, and `python3 tools/check.py` to check everything. The check also runs on every push and pull request.
 
 ## Disclaimer
 

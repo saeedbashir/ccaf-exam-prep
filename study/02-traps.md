@@ -223,6 +223,8 @@ Regex matchers are not anchored. So .*refund will also catch issue_refund_note, 
 
 </details>
 
+> **On the exam:** If the scenario is about identity, money or compliance, any option that only improves the prompt is a distractor: stronger wording, few-shot examples of the correct order, or a bigger model. The right answer puts the ordering check in code that executes ahead of the tool.
+
 <details><summary>Dealing with a request that has several concerns one at a time, over separate replies or later follow-ups</summary>
 
 Doing them in sequence sends the customer several replies, and a later concern may get dropped. Split the request into separate items, look into each in parallel using context they share, like the customer's account, and reply once with a single combined resolution.
@@ -679,6 +681,8 @@ The description is the main thing the model uses to pick a tool. A short one lea
 The model picks tools by their descriptions. The main fix is a detailed MCP tool description: what it does, when to call it, what it returns, and its limits. This also keeps the built-in tool for the jobs where it is the better choice.
 
 </details>
+
+> **On the exam:** Connecting a server does not force the agent to use it, and it does not hide tools from other servers. Tools from all connected servers are offered together. The model must pick among them, and descriptions are all it has to go on.
 
 <details><summary>Writing your own MCP server for a common integration such as Jira</summary>
 
@@ -1180,6 +1184,8 @@ Vague labels let every run pick its own threshold. Define each level by its cons
 
 </details>
 
+> **On the exam:** Turning a category off is a temporary step with a goal. It keeps developers trusting the other categories while you rewrite that category's criteria. It does not say the category is unimportant. It also does not replace fixing the prompt.
+
 <details><summary>Believing that a confidence threshold solves false positives</summary>
 
 The confidence an LLM reports about itself is badly calibrated. Clear criteria with concrete code samples beat filtering by confidence. Routing by confidence can help, but only once the criteria exist.
@@ -1391,6 +1397,8 @@ There is no guaranteed order for results. Match each result to its request by cu
 Each failure affects only its own request, and you cannot change a batch after submitting it. Create a new batch that contains just the failed custom_ids, each one corrected.
 
 </details>
+
+> **On the exam:** No cap of 1,000 or 500 batch requests per hour exists. One batch can hold up to 100,000 requests and 256 MB. Other rate limits apply to the HTTP calls and to how many requests are queued for processing. Batches usage does not use up your Messages API rate limits.
 
 <details><summary><b>What the exam tests here</b></summary>
 
