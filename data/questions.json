@@ -28,7 +28,7 @@
   "q": "A code-search helper sometimes answers on its very first reply with plain text and `stop_reason` of `end_turn`, without calling any tool. A teammate wants the loop to reject such replies until at least one tool call has happened.",
   "a": "What should you do with these first-turn replies?",
   "o": [
-   "Accept them as done; `end_turn` with no tool call ends the loop",
+   "Accept them as done; an `end_turn` with no tool call ends the loop",
    "Re-prompt Claude until it has made at least one tool call in the run",
    "Treat them as errors and send the same request again from scratch",
    "Raise `max_turns` so the loop has more room to reach a tool call"
@@ -175,7 +175,7 @@
   "q": "A coordinator merges its first round of subagent results and returns the report at once. Reviewers find the report has no data on costs, though the user asked for it.",
   "a": "What should the coordinator have done before returning?",
   "o": [
-   "Checked the merged result for gaps and sent focused follow-ups",
+   "Checked the merged result for gaps, then sent focused follow-ups",
    "Nothing more, since its job ends once the first round is merged",
    "Asked the synthesis agent to fill the gaps from its own knowledge",
    "Rerun every subagent with the same tasks to get deeper coverage"
@@ -511,7 +511,7 @@
   "q": "A CI review agent gets a 22-file migration PR in one pass. Later files get thin comments, and a type change in one module that breaks two others is never flagged. A teammate suggests a model with a larger context window.",
   "a": "What is the best change?",
   "o": [
-   "Per-file passes plus a separate cross-file integration pass",
+   "Per-file passes plus one separate pass for cross-file integration",
    "A larger context window so that the whole diff fits in one request",
    "Batches of five files each, reviewed with no further pass on top",
    "A stronger prompt asking for equal depth on every file in the PR"
@@ -763,7 +763,7 @@
   "q": "An MCP tool `update_address` gets a postcode in the wrong format. The server answers with a JSON-RPC error, code -32602. The agent reports a generic failure and never tries a corrected postcode.",
   "a": "What change best lets the agent recover on its own?",
   "o": [
-   "Return the problem in the tool result with `isError: true`",
+   "Return the problem in the tool result, flagged `isError: true`",
    "Switch to a different JSON-RPC error code for format issues",
    "Have the MCP client retry the same call three times with backoff",
    "Return an empty successful result so that the turn continues"
@@ -847,7 +847,7 @@
   "q": "Five subagents in a research system all share one set of 22 tools. The report-writer subagent sometimes calls `web_search` and `fetch_url` halfway through a draft.",
   "a": "What is the most effective fix?",
   "o": [
-   "Give each subagent only the tools that its own role needs",
+   "Give each subagent only the few tools that its own role needs",
    "Set the writer's `tool_choice` to `none` for all of its turns",
    "Set every subagent's `tool_choice` to `any` to force tool calls",
    "Keep the shared set and sharpen the two search descriptions"
@@ -1456,7 +1456,7 @@
   "q": "In plan mode, Claude proposed how to split a large billing module into three services. The developer has reviewed the plan and approves it.",
   "a": "What should happen next?",
   "o": [
-   "Let Claude implement the approved plan with direct execution",
+   "Let Claude implement the approved plan now with direct execution",
    "Stay in plan mode so that each edit is checked against the plan",
    "Restart planning in a fresh session to confirm the plan still holds",
    "Switch to bypassPermissions so the plan runs without any stopping"
@@ -1624,7 +1624,7 @@
   "q": "A PR review job runs again after the author pushes fixes. The new review repeats findings the author already fixed, and the team wants to avoid noise without missing anything still open.",
   "a": "What is the best approach?",
   "o": [
-   "Rerun fresh on the full PR with prior findings; report new or open",
+   "Rerun fresh on the whole PR, given prior findings; report new or open",
    "Review only the newest commit's diff so old findings can't come back",
    "Resume the first review session so it remembers what it already said",
    "Have the session that wrote the code review it, as it knows the change"
@@ -1729,7 +1729,7 @@
   "q": "A PR review bot posts many wrong comments in its performance category. The team added \"Only report findings you are highly confident about\" to the prompt. A week later the false-positive rate is unchanged.",
   "a": "What change is most likely to cut the false positives?",
   "o": [
-   "List which performance patterns to report and which to ignore",
+   "List which performance patterns to report and which kinds to ignore",
    "Drop any finding whose self-reported confidence score is below 0.9",
    "Add \"Be conservative and avoid speculative comments\" to the prompt",
    "Move the reviewer to a larger model so its confidence is more accurate"
@@ -2317,7 +2317,7 @@
   "q": "A pipeline has one `claude -p` step that writes a fix and a second step that reviews it. The review step uses `--continue`, so it picks up the writing session. The reviews rarely find problems.",
   "a": "What change most improves the review step?",
   "o": [
-   "Start the review as a new `claude -p` run without `--continue`",
+   "Start the review as a separate `claude -p` session without `--continue`",
    "Keep `--continue` and add \"review critically, as if someone else wrote it\"",
    "Keep `--continue` and switch the review step to a larger, slower model",
    "Keep `--continue` and turn on extended thinking for the review step only"
@@ -2527,7 +2527,7 @@
   "q": "A retailer's policy allows a price adjustment if its own site drops a price within 14 days. A customer asks the agent to match a lower price at a competitor. The policy says nothing about competitors.",
   "a": "What should the agent do?",
   "o": [
-   "Escalate to a staff member who has the authority to decide",
+   "Escalate to a human staff member who has the authority to decide",
    "Decline, since the policy covers only the retailer's own prices",
    "Approve the match after confirming the competitor's lower price",
    "Offer a partial store credit as a fair compromise for both sides"

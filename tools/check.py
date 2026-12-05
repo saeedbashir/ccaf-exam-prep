@@ -57,10 +57,18 @@ for q in questions:
         bad(f"{qid}: option lengths differ by {max(lengths) - min(lengths)} characters")
 
 # The right answer must not be guessable from length, in either direction.
-single = [q for q in questions if sorted(map(len, q["o"]))[-1] > sorted(map(len, q["o"]))[-2]]
-share = sum(1 for q in single if len(q["o"][0]) == max(map(len, q["o"]))) / max(1, len(single))
-if not 0.15 <= share <= 0.35:
-    bad(f"correct option is the single longest in {share:.0%} of questions (expected about 25%)")
+def correct_share(pick):
+    """Among questions with a single longest (or shortest) option, how often that option is the right one."""
+    lengths = [(sorted(map(len, q["o"])), len(q["o"][0])) for q in questions]
+    i, j = (-1, -2) if pick == "longest" else (0, 1)
+    single = [(s, c) for s, c in lengths if s[i] != s[j]]
+    return sum(1 for s, c in single if c == s[i]) / max(1, len(single))
+
+
+share = correct_share("longest")
+for pick in ("longest", "shortest"):
+    if not 0.18 <= correct_share(pick) <= 0.32:
+        bad(f"correct option is the single {pick} in {correct_share(pick):.0%} of questions (expected about 25%)")
 
 
 # Fixed mocks, mirroring fixedSet/thirdSet in mock.html
@@ -130,7 +138,7 @@ for doc in docs:
                 bad(f"{doc.relative_to(ROOT)}: broken anchor {target}")
 
 n_traps = sum(len(t["x"]) + len(t.get("g", [])) for t in traps)
-print(f"{len(traps)} lessons, {n_traps} traps, {len(questions)} questions; correct-is-longest {share:.0%}")
+print(f"{len(traps)} lessons, {n_traps} traps, {len(questions)} questions; correct is longest {share:.0%}, shortest {correct_share('shortest'):.0%}")
 if problems:
     print("\n".join("FAIL " + p for p in problems))
     sys.exit(1)

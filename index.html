@@ -9,7 +9,11 @@
 <meta property="og:title" content="CCAF Exam Traps: every trap, lesson by lesson">
 <meta property="og:description" content="200 common wrong beliefs for the Claude Certified Architect – Foundations (CCAF) exam, across all 30 task statements, with a 132-question mock exam. Free and unofficial.">
 <meta property="og:url" content="https://saeedbashir.github.io/ccaf-exam-prep/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://saeedbashir.github.io/ccaf-exam-prep/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CCAF Exam Prep: 200 exam traps, 132 mock questions, 30 task statements">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23f2b705%27/%3E%3Cpath d=%27M-4 20 20-4M4 28 28 4M12 36 36 12%27 stroke=%27%231b1600%27 stroke-width=%275%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -321,8 +325,8 @@ var DATA = [{"d": 1, "dn": "Agentic Architecture & Orchestration", "n": 1, "code
   function apply() {
     var term = q.value.trim().toLowerCase(), any = false;
     cards.forEach(function (c) { c.el.hidden = !((dom === 0 || c.d === dom) && (!term || c.text.indexOf(term) !== -1)); });
-    document.querySelectorAll('.secblock').forEach(function (b) { b.hidden = b.classList.contains('tiponly') ? !!term && b.textContent.toLowerCase().indexOf(term) === -1 : !b.querySelector('details[data-key]:not([hidden])'); });
-    lessons.forEach(function (l) { var vis = l.cards.some(function (c) { return !c.el.hidden; }); l.sec.hidden = !vis; l.link.hidden = !vis; if (vis) any = true; });
+    document.querySelectorAll('.secblock').forEach(function (b) { b.hidden = b.classList.contains('tiponly') ? (dom !== 0 && +b.closest('.lesson').dataset.d !== dom) || (!!term && b.textContent.toLowerCase().indexOf(term) === -1) : !b.querySelector('details[data-key]:not([hidden])'); });
+    lessons.forEach(function (l) { var vis = l.cards.some(function (c) { return !c.el.hidden; }) || !!l.sec.querySelector('.secblock.tiponly:not([hidden])'); l.sec.hidden = !vis; l.link.hidden = !vis; if (vis) any = true; });
     document.querySelectorAll('.domain-h').forEach(function (h) { h.hidden = !lessons.some(function (l) { return String(l.d) === h.dataset.d && !l.sec.hidden; }); });
     empty.hidden = any; update();
   }
