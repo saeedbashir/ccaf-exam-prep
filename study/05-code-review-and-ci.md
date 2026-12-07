@@ -1,6 +1,6 @@
 # Code review and CI
 
-This was the trickiest area of the exam for me. The questions mix three things that look alike but behave differently: Claude Code run as a script (`claude -p`), the instruction files that do or do not load in that run, and how to design a review that people trust. Most wrong options sound reasonable. They add a prompt line, a bigger model or more context, when the real fix is a flag, a file in the right place or a fresh session. This page goes topic by topic. Each section has a short explanation, an example where it helps, and the exam takeaway. Product facts were checked against the Claude Code and Claude API docs on 5 December 2026. The links are in [Sources](#sources).
+This is the area I found hardest to study. It mixes three things that look alike but behave differently: Claude Code run as a script (`claude -p`), the instruction files that do or do not load in that run, and how to design a review that people trust. Most wrong options sound reasonable. They add a prompt line, a bigger model or more context, when the real fix is a flag, a file in the right place or a fresh session. This page goes topic by topic. Each section has a short explanation, an example where it helps, and the exam takeaway. Product facts were checked against the Claude Code and Claude API docs on 5 December 2026. The links are in [Sources](#sources).
 
 ## Contents
 

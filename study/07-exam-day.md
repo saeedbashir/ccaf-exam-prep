@@ -5,11 +5,10 @@ How to use your 120 minutes. Nothing here is exam content; it is how I approache
 ## The format
 
 - 60 multiple-choice questions in 120 minutes: two minutes each, with time to spare if you keep moving.
-- Questions come grouped under scenarios. The scenario stays on screen while you answer its questions, so read it properly once, then refer back.
-- You can flag questions and, before submitting, review all of them, only the flagged ones, or only the unanswered ones. Use that.
-- Pass mark: 720 on a 100–1000 scale.
+- Pass mark: 720 on a 100–1000 scale. Both facts are in Anthropic's [certification FAQ](https://anthropic-partners.skilljar.com/page/faq-certifications).
+- Questions are built around scenarios like the six the exam guide lists, so read each scenario properly once, then refer back to it.
 
-The [mock exam](https://saeedbashir.github.io/ccaf-exam-prep/mock.html) copies this layout so the real one feels familiar.
+The [mock exam](https://saeedbashir.github.io/ccaf-exam-prep/mock.html) groups questions by scenario and lets you flag and review before submitting, so you can practise the rhythm below.
 
 ## Pacing
 

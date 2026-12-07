@@ -6,7 +6,7 @@
   "code": "1.1",
   "part": 1,
   "t": "The agentic loop: stop_reason control and tool results",
-  "pct": "3.86% of exam",
+  "pct": "est. 3.9% of exam",
   "s": [
    "Send, run, return: the basic cycle",
    "Choosing the next step from stop_reason",
@@ -45,7 +45,7 @@
   "code": "1.1",
   "part": 2,
   "t": "Model-led loops and wrong ways to stop them",
-  "pct": "3.86% of exam",
+  "pct": "est. 3.9% of exam",
   "s": [
    "Claude picks the next tool",
    "Why reply text makes a poor stop signal",
@@ -80,7 +80,7 @@
   "code": "1.2",
   "part": 1,
   "t": "Coordinator and subagents: hub-and-spoke routing, choosing agents, refining",
-  "pct": "3.86% of exam",
+  "pct": "est. 3.9% of exam",
   "s": [
    "All messages pass through the coordinator",
    "Calling only the subagents a query needs",
@@ -141,7 +141,7 @@
   "code": "1.3",
   "part": 1,
   "t": "Starting subagents: Task tool, AgentDefinition and passing context",
-  "pct": "3.86% of exam",
+  "pct": "est. 3.9% of exam",
   "s": [
    "Starting subagents through the Task tool",
    "Setting up each subagent type in AgentDefinition",
@@ -165,7 +165,7 @@
    [
     5,
     "Subagents run in parallel, however the coordinator sends the Task calls.",
-    "Parallel runs happen when the coordinator puts several Task tool_use blocks in a single response. If it starts one per turn, each waits for the one before, and the times add up."
+    "On the exam: parallel runs happen when the coordinator puts several Task tool_use blocks in a single response. If it starts one per turn, each waits for the one before, and the times add up. Today: Claude Code starts subagents in the background by default, so one started in an earlier turn need not block the next."
    ],
    [
     6,
@@ -205,7 +205,7 @@
   "code": "1.4",
   "part": 1,
   "t": "Prerequisite gates, parallel checks and handing off to a human",
-  "pct": "3.86% of exam",
+  "pct": "est. 3.9% of exam",
   "s": [
    "Money steps need enforced order, not instructions",
    "Gate design: PostToolUse records, PreToolUse blocks",
@@ -267,7 +267,7 @@
   "code": "1.5",
   "part": 1,
   "t": "Agent SDK hooks: blocking calls and cleaning up results",
-  "pct": "3.86% of exam",
+  "pct": "est. 3.9% of exam",
   "s": [
    "Guaranteed rules live in code, not the prompt",
    "Where PreToolUse and PostToolUse sit in a tool call",
@@ -329,7 +329,7 @@
   "code": "1.6",
   "part": 1,
   "t": "Splitting tasks: prompt chains versus adaptive decomposition",
-  "pct": "3.86% of exam",
+  "pct": "est. 3.9% of exam",
   "s": [
    "Fixed prompt chains for work you can predict",
    "One pass per file, then one cross-file pass",
@@ -369,7 +369,7 @@
   "gn": [
    "A question may pair a fixed pipeline with an open-ended investigation, or dynamic decomposition with a structured processing job. Choose the pattern that fits the task, not the one that sounds more advanced."
   ],
-  "gx": "A typical question: an agent reviewing code goes through many files in one go and its depth varies from file to file.\nFiles 1-5: detailed comments, with exact line references, bugs found and suggested improvements.\nFiles 6-9: medium-depth comments; some issues found, but the analysis is thinner.\nFiles 10-14: shallow comments; clear null pointer bugs and SQL injection holes go unnoticed.\nIn File 3 a forEach loop is called inefficient, but the same code in File 11 gets no comment.\nTo avoid attention dilution, split a large review into local passes, one per file, plus a separate cross-file integration pass. The right fix here: 14 passes, one per file, and a single integration pass. That integration pass checks consistency of data flow and patterns over all the files. Files 10-14 get their null pointer bugs caught by the per-file passes, since every file is reviewed on its own. The integration pass catches the inconsistent forEach judgement, since it checks that patterns are consistent across files."
+  "gx": "A typical question: an agent reviews a large pull request in one pass, and its depth varies from file to file. The early files get detailed comments with exact line references; later files get shallow ones, and clear bugs there go unnoticed. The review also flags a pattern as a problem in one file but says nothing about the same code in another.\nTo avoid attention dilution, split a large review into local passes, one per file, plus a separate cross-file integration pass. The per-file passes catch the bugs missed in the later files, since every file is reviewed on its own. The integration pass checks data flow and patterns across all the files, so it catches the inconsistent judgment of the same code."
  },
  {
   "d": 1,
@@ -378,7 +378,7 @@
   "code": "1.7",
   "part": 1,
   "t": "Resuming, forking and starting sessions fresh",
-  "pct": "3.86% of exam",
+  "pct": "est. 3.9% of exam",
   "s": [
    "Continue, resume, fork: three routes back to a conversation",
    "Naming a session and reopening it with --resume",
@@ -438,7 +438,7 @@
    ]
   ],
   "gn": [
-   "The exam checks whether you see that resuming after file changes can leave stale context. Resuming and telling the agent to re-read the changed files falls short of the best answer. The old results stay in the history and can still sway its reasoning. Starting fresh with an injected summary is more reliable."
+   "The exam checks whether you see that resuming after file changes can leave stale context. Decide by how much has changed. If most earlier context is still valid, resume and name the files that changed so the agent re-reads them. If much of it is stale, start fresh with a structured summary, because old results left in the history can still sway the agent's reasoning."
   ],
   "gx": "The exam checks that you choose correctly between the two options in each scenario. Resume when most of the earlier context still holds. When earlier tool results are out of date, begin a new session with an injected summary. A typical question describes a session resumed after files changed, where the agent now contradicts itself. The correct answer: open a new session seeded with a structured summary, and do focused re-analysis of the changed files. Starting over from a structured summary beats resuming with stale tool results on reliability.",
   "ged": "CertSafari 1.7 gives the opposite advice when the change is small: resume, list the files that changed, and only start over when the bulk of the recorded results is stale. If both choices appear, decide by how much has changed and whether the question stresses old results staying in the history."
@@ -450,7 +450,7 @@
   "code": "2.1",
   "part": 1,
   "t": "Tool descriptions: how Claude selects a tool and how to prevent wrong picks",
-  "pct": "3.6% of exam",
+  "pct": "est. 3.6% of exam",
   "s": [
    "Claude selects tools by reading descriptions",
    "Parts of a description that supports selection",
@@ -501,7 +501,7 @@
    ],
    [
     "Merging similar tools into one tool as the first fix",
-    "Merging tools can be a sound long-term design decision. It takes more work than improving descriptions, though. The exam prefers first steps that cost little and achieve a lot."
+    "Merging tools can be a sound long-term design decision. It takes more work than improving descriptions, though. The exam prefers first steps that cost little and achieve a lot. Current docs do recommend consolidating closely related operations into fewer tools, for example one tool with an `action` parameter, because fewer tools reduce selection ambiguity. That is a design choice, not the quick first fix."
    ]
   ],
   "gn": [],
@@ -514,7 +514,7 @@
   "code": "2.2",
   "part": 1,
   "t": "Structured error responses from MCP tools",
-  "pct": "3.6% of exam",
+  "pct": "est. 3.6% of exam",
   "s": [
    "MCP reports errors in two places",
    "Why a bare \"Operation failed\" is not enough",
@@ -574,7 +574,7 @@
    ]
   ],
   "gn": [],
-  "gx": "The most important distinction here is between failing to reach the data and getting a correct empty result. The exam asks about it directly.\nThe four categories and the isRetryable boolean come from the exam guide, not from the MCP specification. Learn them by name anyway. Expect questions that ask which category a failure is in and how to recover from it, because the guide defines both. If a question turns on the isRetryable value for a validation error, ask whether sending this same call again would succeed. The answer is false."
+  "gx": "The most important distinction here is between failing to reach the data and getting a correct empty result. The exam guide covers it directly.\nThe four categories and the isRetryable boolean come from the exam guide, not from the MCP specification. Learn them by name anyway. Expect questions that ask which category a failure is in and how to recover from it, because the guide defines both. If a question turns on the isRetryable value for a validation error, ask whether sending this same call again would succeed. The answer is false."
  },
  {
   "d": 2,
@@ -583,7 +583,7 @@
   "code": "2.3",
   "part": 1,
   "t": "Per-agent tool scoping and tool_choice settings",
-  "pct": "3.6% of exam",
+  "pct": "est. 3.6% of exam",
   "s": [
    "Fewer tools per agent, better choices",
    "Matching each subagent's tools to its job",
@@ -616,8 +616,8 @@
   "e": [],
   "g": [
    [
-    "Sending every simple verification request through the coordinator when 85% of them are simple lookups",
-    "Each trip through the coordinator adds 2-3 extra hops. Give the synthesis agent a scoped verify_fact tool so it handles the simple 85% itself. This can cut latency by as much as 40%."
+    "Sending every simple verification request through the coordinator when most of them are simple lookups",
+    "Each trip through the coordinator adds extra round trips. Give the synthesis agent a scoped verify_fact tool so it handles the simple cases itself, which noticeably lowers latency. Complex checks still go through the coordinator."
    ],
    [
     "Leaving tool_choice on 'auto' when the output must be structured",
@@ -642,7 +642,7 @@
   "code": "2.4",
   "part": 1,
   "t": "Claude Code MCP setup: scopes, secret handling, auth",
-  "pct": "3.6% of exam",
+  "pct": "est. 3.6% of exam",
   "s": [
    "The three scopes and where each is stored",
    "Sharing .mcp.json while keeping secrets out",
@@ -692,7 +692,7 @@
   "code": "2.4",
   "part": 2,
   "t": "How MCP servers appear to the agent: tools, descriptions, resources",
-  "pct": "3.6% of exam",
+  "pct": "est. 3.6% of exam",
   "s": [
    "All configured servers' tools appear at once",
    "Descriptions that beat Grep",
@@ -735,7 +735,7 @@
   "code": "2.5",
   "part": 1,
   "t": "Picking Grep, Glob, Read, Write, Edit or Bash in Claude Code",
-  "pct": "3.6% of exam",
+  "pct": "est. 3.6% of exam",
   "s": [
    "Grep looks inside files; Glob matches names",
    "Edit needs one unique match; else Read + Write",
@@ -797,7 +797,7 @@
   "code": "3.1",
   "part": 1,
   "t": "The CLAUDE.md hierarchy: scopes, imports and rules files",
-  "pct": "3.33% of exam",
+  "pct": "est. 3.3% of exam",
   "s": [
    "User scope and project scope: who gets each instruction",
    "Loaded at start or loaded later, and what /memory reports",
@@ -854,7 +854,7 @@
   "code": "3.2",
   "part": 1,
   "t": "Custom slash commands and skills",
-  "pct": "3.33% of exam",
+  "pct": "est. 3.3% of exam",
   "s": [
    "One feature, two file layouts",
    "Project skill or personal skill: who receives it",
@@ -920,7 +920,7 @@
    ]
   ],
   "gn": [],
-  "gx": "The key idea is a workflow you call when needed versus configuration that is always present. The exam asks directly about skills versus CLAUDE.md. Conventions that apply to every edit go in CLAUDE.md or .claude/rules/. When long output would crowd the main conversation, pick context: fork.\nThe exam guide (v1.0) lists three frontmatter options, and questions check those three. description is not one of them. For two of the three, choose the guide's answer, not how the product works today.\nallowed-tools: the guide says this field limits which tools the skill can use. If asked what it does, answer \"restricts\".\nargument-hint: according to the guide, this field asks the developer for needed parameters when they start the skill with no arguments. Give that as your exam answer.\nOn the exam, use the guide's description for both fields. In Claude Code today, allowed-tools pre-approves tools (disallowed-tools removes them) and argument-hint is an autocomplete hint."
+  "gx": "The key idea is a workflow you call when needed versus configuration that is always present. The exam guide covers skills versus CLAUDE.md. Conventions that apply to every edit go in CLAUDE.md or .claude/rules/. When long output would crowd the main conversation, pick context: fork.\nThe exam guide (v1.0) lists three frontmatter options, and questions check those three. description is not one of them. For two of the three, choose the guide's answer, not how the product works today.\nallowed-tools: the guide says this field limits which tools the skill can use. If asked what it does, answer \"restricts\".\nargument-hint: according to the guide, this field asks the developer for needed parameters when they start the skill with no arguments. Give that as your exam answer.\nOn the exam, use the guide's description for both fields. In Claude Code today, allowed-tools pre-approves tools (disallowed-tools removes them) and argument-hint is an autocomplete hint."
  },
  {
   "d": 3,
@@ -929,7 +929,7 @@
   "code": "3.3",
   "part": 1,
   "t": "Path-scoped rules: .claude/rules/ with paths globs",
-  "pct": "3.33% of exam",
+  "pct": "est. 3.3% of exam",
   "s": [
    "Why some conventions should load only for matching files",
    "How to write the paths frontmatter",
@@ -984,7 +984,7 @@
   "code": "3.4",
   "part": 1,
   "t": "Plan mode or direct execution",
-  "pct": "3.33% of exam",
+  "pct": "est. 3.3% of exam",
   "s": [
    "What plan mode lets through and what it blocks",
    "How to choose: plan mode or direct execution",
@@ -1052,7 +1052,7 @@
   "code": "3.5",
   "part": 1,
   "t": "Iterative refinement: examples, tests and interviews",
-  "pct": "3.33% of exam",
+  "pct": "est. 3.3% of exam",
   "s": [
    "Why the first try is seldom the final one",
    "Concrete input and output examples for transformations",
@@ -1099,7 +1099,7 @@
    ]
   ],
   "gn": [],
-  "gx": "The exam asks which technique to reach for first in each case. The answer marked correct matches this table:\nSituation · Technique\nA written description is understood differently on each attempt · Concrete input and output examples\nA complicated transformation full of edge cases · Test-driven iteration\nYou are working in a domain you don't know · Interview pattern\nSeveral issues that affect one another · Batched feedback (a single message)\nSeveral unrelated issues · Feedback one at a time\nAll of these techniques are part of Domain 3 (Claude Code Configuration & Workflows)."
+  "gx": "Expect to choose which technique to reach for first in each case. The answer marked correct matches this table:\nSituation · Technique\nA written description is understood differently on each attempt · Concrete input and output examples\nA complicated transformation full of edge cases · Test-driven iteration\nYou are working in a domain you don't know · Interview pattern\nSeveral issues that affect one another · Batched feedback (a single message)\nSeveral unrelated issues · Feedback one at a time\nAll of these techniques are part of Domain 3 (Claude Code Configuration & Workflows)."
  },
  {
   "d": 3,
@@ -1108,7 +1108,7 @@
   "code": "3.6",
   "part": 1,
   "t": "Running Claude Code headless in CI: -p, tool permissions, JSON output",
-  "pct": "3.33% of exam",
+  "pct": "est. 3.3% of exam",
   "s": [
    "The -p flag: send one prompt, get one answer",
    "Stopping permission prompts in unattended runs",
@@ -1141,7 +1141,7 @@
   "code": "3.6",
   "part": 2,
   "t": "CI reviews and test generation: context from CLAUDE.md, fresh reviewers and re-runs",
-  "pct": "3.33% of exam",
+  "pct": "est. 3.3% of exam",
   "s": [
    "CLAUDE.md: the fixed briefing for each CI run",
    "Why the session that wrote the code shouldn't review it",
@@ -1172,7 +1172,7 @@
    ]
   ],
   "gn": [],
-  "gx": "Task Statement 3.6 covers five concepts on the exam. The -p flag is the most directly tested fact in all of Domain 3: when a CI job waits for input, the fix is -p. CLAUDE_HEADLESS=true and --batch are not real. Pointing stdin at /dev/null is not a proper fix for Claude Code's interactive mode.\nThe exam checks session isolation in CI/CD scenarios in particular. You also need to know the headless flags, and the exam asks about appending versus replacing. Expect a question on when to use the Batch API.\nThe guide does not cover GitHub Actions or worktrees, but both are worth learning. Worktrees are not mentioned in the guide. However, big refactors use parallel Claude Code sessions, so worktrees show up in the practice questions."
+  "gx": "Task Statement 3.6 covers five concepts on the exam. The -p flag is the most directly tested fact in all of Domain 3: when a CI job waits for input, the fix is -p. CLAUDE_HEADLESS=true and --batch are not real. Pointing stdin at /dev/null is not a proper fix for Claude Code's interactive mode.\nThe exam checks session isolation in CI/CD scenarios in particular. You also need to know the headless flags, and the guide covers appending versus replacing. Expect a question on when to use the Batch API.\nThe guide does not cover GitHub Actions or worktrees, but both are worth learning. Worktrees are not mentioned in the guide. However, big refactors use parallel Claude Code sessions, so worktrees show up in the practice questions."
  },
  {
   "d": 4,
@@ -1181,7 +1181,7 @@
   "code": "4.1",
   "part": 1,
   "t": "Clear review criteria that reduce false positives",
-  "pct": "3.33% of exam",
+  "pct": "est. 3.3% of exam",
   "s": [
    "Why asking for caution leaves a noisy reviewer noisy",
    "Stating what to flag and what to ignore",
@@ -1241,7 +1241,7 @@
   "code": "4.2",
   "part": 1,
   "t": "Few-shot examples for steady output and unclear cases",
-  "pct": "3.33% of exam",
+  "pct": "est. 3.3% of exam",
   "s": [
    "When written rules fail, show the format",
    "Unclear cases: show why one option won",
@@ -1293,7 +1293,7 @@
   "code": "4.3",
   "part": 1,
   "t": "Structured output through tool use and JSON schemas",
-  "pct": "3.33% of exam",
+  "pct": "est. 3.3% of exam",
   "s": [
    "The extraction tool: a schema shaped like a function",
    "Strict mode makes the schema a guarantee",
@@ -1345,7 +1345,7 @@
   "code": "4.4",
   "part": 1,
   "t": "Validation, retry loops that show the error, and extraction that corrects itself",
-  "pct": "3.33% of exam",
+  "pct": "est. 3.3% of exam",
   "s": [
    "Checks that run after the schema passes",
    "What a retry request must contain",
@@ -1404,7 +1404,7 @@
   "code": "4.5",
   "part": 1,
   "t": "Message Batches API: cost, latency, schedule and resubmitting failures",
-  "pct": "3.33% of exam",
+  "pct": "est. 3.3% of exam",
   "s": [
    "Batches: what they are, the saving, and how custom_id links things",
    "Keeping a batch inside its limits",
@@ -1457,7 +1457,7 @@
   "code": "4.6",
   "part": 1,
   "t": "Independent reviewers and code review in several passes",
-  "pct": "3.33% of exam",
+  "pct": "est. 3.3% of exam",
   "s": [
    "Why the session that wrote the code reviews it poorly",
    "Creating a separate review instance",
@@ -1508,7 +1508,7 @@
   "code": "5.1",
   "part": 1,
   "t": "Keeping key facts safe in long conversations",
-  "pct": "2.5% of exam",
+  "pct": "est. 2.5% of exam",
   "s": [
    "Each request carries the full history",
    "Rolling summaries lose exact details",
@@ -1568,7 +1568,7 @@
   "code": "5.2",
   "part": 1,
   "t": "When to escalate and how to resolve ambiguity in support agents",
-  "pct": "2.5% of exam",
+  "pct": "est. 2.5% of exam",
   "s": [
    "Three conditions that warrant a handoff",
    "Asking for a human versus being frustrated",
@@ -1612,7 +1612,7 @@
    ]
   ],
   "gn": [],
-  "gx": "The exam checks when to escalate, when to handle a case alone, and which popular triggers are unreliable. You must spot both unreliable triggers as anti-patterns: common approaches that fail. The scenario in the exam matches the exact failure of self-reported confidence: easy cases get escalated while the agent tries to handle hard ones itself."
+  "gx": "The exam checks when to escalate, when to handle a case alone, and which popular triggers are unreliable. You must spot both unreliable triggers as anti-patterns: common approaches that fail. A typical question describes the exact failure of self-reported confidence: easy cases get escalated while the agent tries to handle hard ones itself."
  },
  {
   "d": 5,
@@ -1621,7 +1621,7 @@
   "code": "5.3",
   "part": 1,
   "t": "How errors spread in multi-agent systems",
-  "pct": "2.5% of exam",
+  "pct": "est. 2.5% of exam",
   "s": [
    "The coordinator can only recover from what it hears",
    "Structured error context, not a generic status",
@@ -1673,7 +1673,7 @@
   "code": "5.4",
   "part": 1,
   "t": "Context management when exploring large codebases",
-  "pct": "2.5% of exam",
+  "pct": "est. 2.5% of exam",
   "s": [
    "Why long exploration sessions get worse",
    "Handing noisy discovery to subagents",
@@ -1739,7 +1739,7 @@
   "code": "5.5",
   "part": 1,
   "t": "Routing to human review and calibrating confidence in extraction",
-  "pct": "2.5% of exam",
+  "pct": "est. 2.5% of exam",
   "s": [
    "How 97% overall can hide a weak segment",
    "Confidence per field, calibrated on labeled validation data",
@@ -1785,7 +1785,7 @@
   "code": "5.6",
   "part": 1,
   "t": "Provenance in multi-source synthesis: mapping claims to sources, conflicts and dates",
-  "pct": "2.5% of exam",
+  "pct": "est. 2.5% of exam",
   "s": [
    "How attribution gets lost in summaries",
    "What a subagent must return: claim, source, excerpt",

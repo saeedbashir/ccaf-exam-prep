@@ -194,12 +194,12 @@
   "code": "1.2",
   "sc": "Multi-agent research system",
   "q": "In a hub-and-spoke research system, an engineer proposes that the analysis subagent send its tables straight to the writing subagent. This would skip a hop through the coordinator.",
-  "a": "Following the exam's orchestration pattern, what is the best response?",
+  "a": "What is the best response?",
   "o": [
    "Keep all traffic via the coordinator for control and visibility",
    "Allow it, because direct messages make the system more efficient",
-   "Allow it, as long as each subagent logs the messages it receives",
-   "Allow it, and let the writing subagent ask follow-up questions too"
+   "Approve it if each subagent logs every message it receives",
+   "Let the two subagents also trade follow-up questions directly"
   ],
   "w": "Routing everything through the coordinator keeps its visibility, its uniform error handling and its control over where information flows.",
   "ow": [
@@ -802,7 +802,7 @@
   "d": 2,
   "code": "2.2",
   "sc": "Structured data extraction",
-  "q": "An extraction agent calls `create_shipment` without the required `weight_kg` argument. You are designing the structured error the tool returns.",
+  "q": "An extraction agent calls `create_shipment` without the required `weight_kg` argument. You are designing the structured error the tool returns. Here `isRetryable` means the same call could succeed if sent again unchanged.",
   "a": "Which error response is correct?",
   "o": [
    "Validation error with `isRetryable: false`",
@@ -1537,20 +1537,20 @@
   "d": 3,
   "code": "3.5",
   "sc": "Code generation with Claude Code",
-  "q": "A test run shows six failures. Three come from one date parser and share a cause. The other three are in separate, unrelated modules.",
-  "a": "How should the developer give feedback to Claude?",
+  "q": "A developer wrote tests first for a new invoice-number parser, with the expected outputs taken from the spec. Claude's first implementation passes most of them, but two still fail.",
+  "a": "What is the best next step?",
   "o": [
-   "Send the three parser failures together, then the other three one by one",
-   "Send all six failures in one message so Claude sees the whole picture",
-   "Send each of the six failures in its own message, in the order shown",
-   "Send only the first failure and wait, as the rest may share its cause"
+   "Have Claude run the failing tests and keep going until they pass",
+   "Describe in prose what the parser output seems to be getting wrong",
+   "Ask Claude to change the two tests so they match the current output",
+   "Start a fresh session and give Claude the original request again"
   ],
-  "w": "Related failures should be seen together so one fix doesn't target a state the next fix changes. Unrelated failures are best fixed one by one, so each fix can be confirmed on its own.",
+  "w": "Test-driven iteration closes the loop with real results: the failing output shows the input, the expected value and the actual value, and rerunning the tests tells Claude when the work is really done. Claude Code's best-practices guide recommends giving Claude a check to run and having it keep going until it passes.",
   "ow": [
    "",
-   "Bundling unrelated failures makes it harder to confirm each fix separately.",
-   "Splitting the related parser failures means each fix aims at a moving target.",
-   "Holding back known failures wastes rounds; three of them are already known to be unrelated."
+   "A paraphrase loses the exact inputs and values that the failing tests already show.",
+   "The tests hold the spec's expected outputs; changing them to fit the code removes the check.",
+   "Restarting discards the passing work and gives Claude no new information about the failures."
   ]
  },
  {
@@ -1600,7 +1600,7 @@
   "d": 3,
   "code": "3.6",
   "sc": "Claude Code in CI/CD",
-  "q": "A GitHub Actions workflow runs a team review skill with `anthropics/claude-code-action`. The skill's `allowed-tools` lists `mcp__github_inline_comment__create_inline_comment`, yet findings appear only in the run log.",
+  "q": "A GitHub Actions workflow uses `anthropics/claude-code-action` to run the `code-review` plugin's skill on each pull request. The prompt already passes `--comment`, and the skill's `allowed-tools` lists `mcp__github_inline_comment__create_inline_comment`, yet findings still appear only in the run log.",
   "a": "What should the team change?",
   "o": [
    "Name the inline-comment tool in --allowedTools inside claude_args",
@@ -1902,7 +1902,7 @@
    "Set `tool_choice` to `auto` and describe `extract_metadata` in detail",
    "Keep type `any` and set `strict: true` on the `extract_metadata` tool"
   ],
-  "w": "`any` forces a tool call but lets Claude pick which tool. Naming the tool in `tool_choice` is the setting that forces one specific tool.",
+  "w": "`any` forces a tool call but lets Claude pick which tool. Naming the tool in `tool_choice` is the setting that forces one specific tool. This assumes a model that supports forced tool use: some current models reject `any` and `tool` with an error, and there you use `auto` with a prompt instruction (plus strict tool use for valid inputs) instead.",
   "ow": [
    "",
    "Tool order does not change which tool `any` lets the model choose.",
@@ -2230,13 +2230,13 @@
   "d": 4,
   "code": "4.1",
   "sc": "Claude Code in CI/CD",
-  "q": "A team uses Claude Code's Code Review on its GitHub repos. They want reviews to cap nit comments at five and skip files under `src/gen/`. Developers' everyday Claude Code sessions should not be affected.",
+  "q": "A team uses Claude Code's Code Review on its GitHub repos. They want reviews to flag every change under `db/migrations/` as Important and to stop commenting on the wording of log messages. Developers' everyday Claude Code sessions should not be affected.",
   "a": "Where should these instructions go?",
   "o": [
    "In `REVIEW.md` at the repo root, merged to the protected default branch",
    "In the root `CLAUDE.md`, under a separate heading called \"Review rules\"",
    "In a `REVIEW.md` file added inside each pull request that needs the rules",
-   "In `.claude/rules/review.md` with a `paths` field for `src/gen/`"
+   "In `.claude/rules/review.md` with a `paths` field for `db/migrations/`"
   ],
   "w": "`REVIEW.md` holds instructions for reviews alone, and Code Review reads it from the base or default branch. `CLAUDE.md` is read on every Claude Code task, reviews included.",
   "ow": [
@@ -2377,12 +2377,12 @@
   "d": 4,
   "code": "4.1",
   "sc": "Claude Code in CI/CD",
-  "q": "A documentation repo uses Code Review. Most findings are marked with the top severity, Important, even for typos and heading style. Writers have started ignoring the reviews.",
+  "q": "A data-pipeline repo uses Code Review. Most findings are marked Important, even for variable names and comment wording. Engineers have started skipping the reviews entirely.",
   "a": "What is the most effective fix?",
   "o": [
-   "In `REVIEW.md`, define Important here and make style issues Nit at most",
+   "In `REVIEW.md`, list what counts as Important and cap naming at Nit",
    "Switch the review level to Quick so that fewer findings are posted per PR",
-   "Ask writers to ignore findings that look like style rather than content",
+   "Ask engineers to skip findings that look like style rather than logic",
    "Add \"only flag serious problems\" to the description of each pull request"
   ],
   "w": "`REVIEW.md` can redefine what Important means for a repo. Concrete classes of finding per level calibrate severity, so real issues stand out again.",

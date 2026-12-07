@@ -11,7 +11,7 @@ Short notes for the **Claude Certified Architect – Foundations** exam. They do
 | 2 | [All 200 traps](02-traps.md) | Every wrong belief with the explanation, folded so you can test yourself |
 | 3 | [Why wrong answers tempt](03-why-wrong-answers-tempt.md) | The kinds of trap, how to spot them, and an elimination checklist |
 | 4 | [Anti-patterns](04-anti-patterns.md) | Don't → why it fails → do instead, by task |
-| 5 | [Code review and CI](05-code-review-and-ci.md) | The trickiest area: `-p`, `--bare`, CLAUDE.md loading, `REVIEW.md`, independent review |
+| 5 | [Code review and CI](05-code-review-and-ci.md) | The hardest area to study: `-p`, `--bare`, CLAUDE.md loading, `REVIEW.md`, independent review |
 | 6 | [Exam guide vs today](06-exam-vs-today.md) | Where the guide and current products differ, and what to answer |
 | 7 | [Exam day](07-exam-day.md) | Timing, flag and review, how to choose between two good options |
 

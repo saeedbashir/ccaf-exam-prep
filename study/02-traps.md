@@ -153,7 +153,7 @@ Each spawn begins a brand-new conversation with no view of the parent's turns. E
 
 <details><summary>Subagents run in parallel, however the coordinator sends the Task calls.</summary>
 
-Parallel runs happen when the coordinator puts several Task tool_use blocks in a single response. If it starts one per turn, each waits for the one before, and the times add up.
+On the exam: parallel runs happen when the coordinator puts several Task tool_use blocks in a single response. If it starts one per turn, each waits for the one before, and the times add up. Today: Claude Code starts subagents in the background by default, so one started in an earlier turn need not block the next.
 
 </details>
 
@@ -355,17 +355,9 @@ Batches reduce attention dilution inside each batch, but they miss problems that
 
 <details><summary><b>What the exam tests here</b></summary>
 
-A typical question: an agent reviewing code goes through many files in one go and its depth varies from file to file.
+A typical question: an agent reviews a large pull request in one pass, and its depth varies from file to file. The early files get detailed comments with exact line references; later files get shallow ones, and clear bugs there go unnoticed. The review also flags a pattern as a problem in one file but says nothing about the same code in another.
 
-Files 1-5: detailed comments, with exact line references, bugs found and suggested improvements.
-
-Files 6-9: medium-depth comments; some issues found, but the analysis is thinner.
-
-Files 10-14: shallow comments; clear null pointer bugs and SQL injection holes go unnoticed.
-
-In File 3 a forEach loop is called inefficient, but the same code in File 11 gets no comment.
-
-To avoid attention dilution, split a large review into local passes, one per file, plus a separate cross-file integration pass. The right fix here: 14 passes, one per file, and a single integration pass. That integration pass checks consistency of data flow and patterns over all the files. Files 10-14 get their null pointer bugs caught by the per-file passes, since every file is reviewed on its own. The integration pass catches the inconsistent forEach judgement, since it checks that patterns are consistent across files.
+To avoid attention dilution, split a large review into local passes, one per file, plus a separate cross-file integration pass. The per-file passes catch the bugs missed in the later files, since every file is reviewed on its own. The integration pass checks data flow and patterns across all the files, so it catches the inconsistent judgment of the same code.
 
 </details>
 
@@ -429,7 +421,7 @@ fork_session branches off the existing session, and that session still holds the
 
 </details>
 
-> **Note:** The exam checks whether you see that resuming after file changes can leave stale context. Resuming and telling the agent to re-read the changed files falls short of the best answer. The old results stay in the history and can still sway its reasoning. Starting fresh with an injected summary is more reliable.
+> **Note:** The exam checks whether you see that resuming after file changes can leave stale context. Decide by how much has changed. If most earlier context is still valid, resume and name the files that changed so the agent re-reads them. If much of it is stale, start fresh with a structured summary, because old results left in the history can still sway the agent's reasoning.
 
 > **The sources disagree here:** CertSafari 1.7 gives the opposite advice when the change is small: resume, list the files that changed, and only start over when the bulk of the recorded results is stale. If both choices appear, decide by how much has changed and whether the question stresses old results staying in the history.
 
@@ -488,7 +480,7 @@ As a first move, a routing classifier is too heavy. It skips the model's own lan
 
 <details><summary>Merging similar tools into one tool as the first fix</summary>
 
-Merging tools can be a sound long-term design decision. It takes more work than improving descriptions, though. The exam prefers first steps that cost little and achieve a lot.
+Merging tools can be a sound long-term design decision. It takes more work than improving descriptions, though. The exam prefers first steps that cost little and achieve a lot. Current docs do recommend consolidating closely related operations into fewer tools, for example one tool with an `action` parameter, because fewer tools reduce selection ambiguity. That is a design choice, not the quick first fix.
 
 </details>
 
@@ -570,7 +562,7 @@ A validation error is false because the input has to change first, and the agent
 
 <details><summary><b>What the exam tests here</b></summary>
 
-The most important distinction here is between failing to reach the data and getting a correct empty result. The exam asks about it directly.
+The most important distinction here is between failing to reach the data and getting a correct empty result. The exam guide covers it directly.
 
 The four categories and the isRetryable boolean come from the exam guide, not from the MCP specification. Learn them by name anyway. Expect questions that ask which category a failure is in and how to recover from it, because the guide defines both. If a question turns on the isRetryable value for a validation error, ask whether sending this same call again would succeed. The answer is false.
 
@@ -604,9 +596,9 @@ Models with adaptive thinking do allow a forced call. But a forced call skips th
 
 </details>
 
-<details><summary>Sending every simple verification request through the coordinator when 85% of them are simple lookups</summary>
+<details><summary>Sending every simple verification request through the coordinator when most of them are simple lookups</summary>
 
-Each trip through the coordinator adds 2-3 extra hops. Give the synthesis agent a scoped verify_fact tool so it handles the simple 85% itself. This can cut latency by as much as 40%.
+Each trip through the coordinator adds extra round trips. Give the synthesis agent a scoped verify_fact tool so it handles the simple cases itself, which noticeably lowers latency. Complex checks still go through the coordinator.
 
 </details>
 
@@ -897,7 +889,7 @@ CLAUDE.md holds general standards that should always be loaded. Procedures for p
 
 <details><summary><b>What the exam tests here</b></summary>
 
-The key idea is a workflow you call when needed versus configuration that is always present. The exam asks directly about skills versus CLAUDE.md. Conventions that apply to every edit go in CLAUDE.md or .claude/rules/. When long output would crowd the main conversation, pick context: fork.
+The key idea is a workflow you call when needed versus configuration that is always present. The exam guide covers skills versus CLAUDE.md. Conventions that apply to every edit go in CLAUDE.md or .claude/rules/. When long output would crowd the main conversation, pick context: fork.
 
 The exam guide (v1.0) lists three frontmatter options, and questions check those three. description is not one of them. For two of the three, choose the guide's answer, not how the product works today.
 
@@ -1075,7 +1067,7 @@ The value of interview questions is surfacing points the developer has not thoug
 
 <details><summary><b>What the exam tests here</b></summary>
 
-The exam asks which technique to reach for first in each case. The answer marked correct matches this table:
+Expect to choose which technique to reach for first in each case. The answer marked correct matches this table:
 
 Situation · Technique
 
@@ -1145,7 +1137,7 @@ A diff of only the new commit hides earlier findings the contributor still hasn'
 
 Task Statement 3.6 covers five concepts on the exam. The -p flag is the most directly tested fact in all of Domain 3: when a CI job waits for input, the fix is -p. CLAUDE_HEADLESS=true and --batch are not real. Pointing stdin at /dev/null is not a proper fix for Claude Code's interactive mode.
 
-The exam checks session isolation in CI/CD scenarios in particular. You also need to know the headless flags, and the exam asks about appending versus replacing. Expect a question on when to use the Batch API.
+The exam checks session isolation in CI/CD scenarios in particular. You also need to know the headless flags, and the guide covers appending versus replacing. Expect a question on when to use the Batch API.
 
 The guide does not cover GitHub Actions or worktrees, but both are worth learning. Worktrees are not mentioned in the guide. However, big refactors use parallel Claude Code sessions, so worktrees show up in the practice questions.
 
@@ -1559,7 +1551,7 @@ LLMs are often poorly calibrated about their own confidence. They can be sure of
 
 <details><summary><b>What the exam tests here</b></summary>
 
-The exam checks when to escalate, when to handle a case alone, and which popular triggers are unreliable. You must spot both unreliable triggers as anti-patterns: common approaches that fail. The scenario in the exam matches the exact failure of self-reported confidence: easy cases get escalated while the agent tries to handle hard ones itself.
+The exam checks when to escalate, when to handle a case alone, and which popular triggers are unreliable. You must spot both unreliable triggers as anti-patterns: common approaches that fail. A typical question describes the exact failure of self-reported confidence: easy cases get escalated while the agent tries to handle hard ones itself.
 
 </details>
 
