@@ -201,7 +201,7 @@
    "Approve it if each subagent logs every message it receives",
    "Let the two subagents also trade follow-up questions directly"
   ],
-  "w": "Routing everything through the coordinator keeps its visibility, its uniform error handling and its control over where information flows.",
+  "w": "On the exam, hub-and-spoke is the rule: routing everything through the coordinator keeps its visibility, its uniform error handling and its control over where information flows. (Today's Claude Code can let named agents message each other, but that is beyond the exam guide.)",
   "ow": [
    "",
    "Efficiency is the usual lure. It costs the coordinator its oversight.",

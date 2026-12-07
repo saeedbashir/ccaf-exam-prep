@@ -423,8 +423,6 @@ fork_session branches off the existing session, and that session still holds the
 
 > **Note:** The exam checks whether you see that resuming after file changes can leave stale context. Decide by how much has changed. If most earlier context is still valid, resume and name the files that changed so the agent re-reads them. If much of it is stale, start fresh with a structured summary, because old results left in the history can still sway the agent's reasoning.
 
-> **The sources disagree here:** CertSafari 1.7 gives the opposite advice when the change is small: resume, list the files that changed, and only start over when the bulk of the recorded results is stale. If both choices appear, decide by how much has changed and whether the question stresses old results staying in the history.
-
 <details><summary><b>What the exam tests here</b></summary>
 
 The exam checks that you choose correctly between the two options in each scenario. Resume when most of the earlier context still holds. When earlier tool results are out of date, begin a new session with an injected summary. A typical question describes a session resumed after files changed, where the agent now contradicts itself. The correct answer: open a new session seeded with a structured summary, and do focused re-analysis of the changed files. Starting over from a structured summary beats resuming with stale tool results on reliability.

@@ -2,7 +2,7 @@
 
 <a href="https://www.credly.com/badges/93cc6490-7f2b-4647-8882-9f5afe8aac34"><img src="assets/ccaf-badge.png" alt="Claude Certified Architect – Foundations badge, verified on Credly" width="140" align="right"></a>
 
-Free, unofficial prep for the **Claude Certified Architect – Foundations (CCAF)** exam. I passed with **964/1000** on 5 December 2026 ([verified on Credly](https://www.credly.com/badges/93cc6490-7f2b-4647-8882-9f5afe8aac34)) after about two weeks of study, and turned my notes into what I wish I'd had: the traps, a mock exam that feels like the real one, and short study notes.
+Free, unofficial prep for the **Claude Certified Architect – Foundations (CCAF)** exam. I passed with **964/1000** on 5 December 2026 ([verified on Credly](https://www.credly.com/badges/93cc6490-7f2b-4647-8882-9f5afe8aac34)) after about two weeks of study, and turned my notes into what I wish I'd had: the traps, a mock exam that feels like an exam, and short study notes.
 
 The exam is scenario-based. Every option sounds reasonable, so the skill is spotting why the tempting answer is wrong. That is what this repo trains.
 

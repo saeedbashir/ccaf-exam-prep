@@ -4,7 +4,7 @@ How to use your 120 minutes. Nothing here is exam content; it is how I approache
 
 ## The format
 
-- 60 multiple-choice questions in 120 minutes: two minutes each, with time to spare if you keep moving.
+- 60 questions in 120 minutes, multiple-choice and multiple-response (the mock here is single-answer only): two minutes each, with time to spare if you keep moving.
 - Pass mark: 720 on a 100–1000 scale. Both facts are in Anthropic's [certification FAQ](https://anthropic-partners.skilljar.com/page/faq-certifications).
 - Questions are built around scenarios like the six the exam guide lists, so read each scenario properly once, then refer back to it.
 
